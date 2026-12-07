@@ -28,7 +28,7 @@
     "eslint": "^9",
     "eslint-config-oclif": "^6.0.168",
     "eslint-import-resolver-typescript": "^4.4.5",
-    "mocha": "^10",
+    "mocha": "^11.8.0",
     "nock": "^14.0.15",
     "oclif": "^6",
     "rimraf": "^6.1.3",
@@ -42,7 +42,21 @@
     "node": ">=22"
   },
   "overrides": {
-    "serialize-javascript": "^7.1.4"
+    "serialize-javascript": "^7.1.4",
+    "@oclif/core": {
+      "minimatch": "^11.0.10"
+    },
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.10"
+    },
+    "test-exclude": {
+      "minimatch": "^11.0.10",
+      "glob": "^14.0.6"
+    },
+    "mocha": {
+      "glob": "^14.0.6",
+      "minimatch": "^11.0.10"
+    }
   },
   "files": [
     "./dist",
