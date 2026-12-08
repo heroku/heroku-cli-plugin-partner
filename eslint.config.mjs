@@ -1,8 +1,10 @@
 // ESLint 9 flat config using shared Heroku CLI rules
 import herokuConfig from '@heroku-cli/test-utils/eslint-config'
+import vitestOverlay from '@heroku-cli/test-utils/eslint-config/vitest'
 
 export default [
   ...herokuConfig,
+  ...vitestOverlay,
   // Project-specific overrides
   {
     rules: {
@@ -27,8 +29,6 @@ export default [
   {
     files: ['test/**/*.ts', 'test/**/*.js'],
     rules: {
-      'mocha/max-top-level-suites': 'warn',
-      'mocha/no-exports': 'warn',
       'unicorn/consistent-function-scoping': 'warn',
     },
   },

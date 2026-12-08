@@ -1,6 +1,8 @@
 import {runCommand} from '@heroku-cli/test-utils'
-import {expect} from 'chai'
 import nock from 'nock'
+import {
+  afterEach, beforeEach, describe, expect, it,
+} from 'vitest'
 
 import Cmd from '../../../../src/commands/partner/connect/enroll.js'
 import {enrollResponse} from '../../../helpers/fixtures.js'
@@ -23,7 +25,7 @@ describe('partner:connect:enroll', () => {
     nock.cleanAll()
   })
 
-  context('when enrolling an add-on successfully', () => {
+  describe('when enrolling an add-on successfully', () => {
     it('enrolls add-on and displays JSON output with --json flag', async () => {
       api
         .post(`/partner/connect/${idOrSlug}/addon/${addonId}/enroll`)
@@ -32,10 +34,10 @@ describe('partner:connect:enroll', () => {
 
       const {stderr, stdout} = await runCommand(Cmd, [idOrSlug, '--addon', addonId, '--json'])
 
-      expect(stdout).to.contain(`"addon_uuid": "${enrollResponse.addon_uuid}"`)
-      expect(stdout).to.contain(`"isv_guid": "${enrollResponse.isv_guid}"`)
-      expect(stdout).to.contain(`"isv_slug": "${enrollResponse.isv_slug}"`)
-      expect(stderr).to.equal('')
+      expect(stdout).toContain(`"addon_uuid": "${enrollResponse.addon_uuid}"`)
+      expect(stdout).toContain(`"isv_guid": "${enrollResponse.isv_guid}"`)
+      expect(stdout).toContain(`"isv_slug": "${enrollResponse.isv_slug}"`)
+      expect(stderr).toBe('')
     })
 
     it('enrolls add-on and displays formatted output without --json flag', async () => {
@@ -44,18 +46,18 @@ describe('partner:connect:enroll', () => {
         .matchHeader('accept', PARTNER_CONNECT_ACCEPT_HEADER)
         .reply(200, enrollResponse)
       const {stderr, stdout} = await runCommand(Cmd, [idOrSlug, '--addon', addonId])
-      expect(stdout).to.contain('Successfully enrolled add-on')
-      expect(stdout).to.contain('Add-on ID')
-      expect(stdout).to.contain(enrollResponse.addon_uuid)
-      expect(stdout).to.contain('ISV ID')
-      expect(stdout).to.contain(enrollResponse.isv_guid)
-      expect(stdout).to.contain('ISV Slug')
-      expect(stdout).to.contain(enrollResponse.isv_slug)
-      expect(stderr).to.equal('')
+      expect(stdout).toContain('Successfully enrolled add-on')
+      expect(stdout).toContain('Add-on ID')
+      expect(stdout).toContain(enrollResponse.addon_uuid)
+      expect(stdout).toContain('ISV ID')
+      expect(stdout).toContain(enrollResponse.isv_guid)
+      expect(stdout).toContain('ISV Slug')
+      expect(stdout).toContain(enrollResponse.isv_slug)
+      expect(stderr).toBe('')
     })
   })
 
-  context('when enrolling an add-on fails', () => {
+  describe('when enrolling an add-on fails', () => {
     it('shows API error message when add-on is not found, if present', async () => {
       api
         .post(`/partner/connect/${idOrSlug}/addon/${addonId}/enroll`)
@@ -66,7 +68,7 @@ describe('partner:connect:enroll', () => {
         })
 
       const {error} = await runCommand(Cmd, [idOrSlug, '--addon', addonId])
-      expect(error?.message).to.contain(`Add-on with UUID '${addonId}' not found`)
+      expect(error?.message).toContain(`Add-on with UUID '${addonId}' not found`)
     })
 
     it('shows default error message when add-on is not found, if API error message is not present', async () => {
@@ -78,7 +80,7 @@ describe('partner:connect:enroll', () => {
         })
 
       const {error} = await runCommand(Cmd, [idOrSlug, '--addon', addonId])
-      expect(error?.message).to.match(/Add-on .* doesn't exist. Check the add-on exists and try again, or enroll a different add-on/)
+      expect(error?.message).toMatch(/Add-on .* doesn't exist. Check the add-on exists and try again, or enroll a different add-on/)
     })
 
     it('shows API error message when add-on is already enrolled, if present', async () => {
@@ -91,7 +93,7 @@ describe('partner:connect:enroll', () => {
         })
 
       const {error} = await runCommand(Cmd, [idOrSlug, '--addon', addonId])
-      expect(error?.message).to.contain('Add-on is already enrolled with an ISV')
+      expect(error?.message).toContain('Add-on is already enrolled with an ISV')
     })
 
     it('shows default error message when add-on is already enrolled, if API error message is not present', async () => {
@@ -103,7 +105,7 @@ describe('partner:connect:enroll', () => {
         })
 
       const {error} = await runCommand(Cmd, [idOrSlug, '--addon', addonId])
-      expect(error?.message).to.match(/Add-on .* is already enrolled with an ISV/)
+      expect(error?.message).toMatch(/Add-on .* is already enrolled with an ISV/)
     })
 
     it('shows API error message when not authorized to enroll add-on, if present', async () => {
@@ -116,7 +118,7 @@ describe('partner:connect:enroll', () => {
         })
 
       const {error} = await runCommand(Cmd, [idOrSlug, '--addon', addonId])
-      expect(error?.message).to.contain("Add-on's app does not belong to the ISV's team")
+      expect(error?.message).toContain("Add-on's app does not belong to the ISV's team")
     })
 
     it('shows default error message when not authorized to enroll add-on, if API error message is not present', async () => {
@@ -128,7 +130,7 @@ describe('partner:connect:enroll', () => {
         })
 
       const {error} = await runCommand(Cmd, [idOrSlug, '--addon', addonId])
-      expect(error?.message).to.contain('You\'re not authorized to enroll the add-on')
+      expect(error?.message).toContain('You\'re not authorized to enroll the add-on')
     })
 
     it('shows error when an internal server error occurs', async () => {
@@ -141,7 +143,7 @@ describe('partner:connect:enroll', () => {
         })
 
       const {error} = await runCommand(Cmd, [idOrSlug, '--addon', addonId])
-      expect(error?.message).to.match(/We can't enroll add-on .* to partner integration/)
+      expect(error?.message).toMatch(/We can't enroll add-on .* to partner integration/)
     })
   })
 })
