@@ -1,8 +1,10 @@
 import {runCommand} from '@heroku-cli/test-utils'
-import {expect} from 'chai'
 import nock from 'nock'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
+import {
+  afterEach, beforeEach, describe, expect, it,
+} from 'vitest'
 
 import Cmd from '../../../../src/commands/partner/connect/create.js'
 import {partnerConnectInfo, partnerConnectInfoWithoutOptionalFields} from '../../../helpers/fixtures.js'
@@ -25,7 +27,7 @@ describe('partner:connect:create', () => {
     nock.cleanAll()
   })
 
-  context('when creating partner connect integration', () => {
+  describe('when creating partner connect integration', () => {
     it('creates partner connect integration with multipart/form-data', async () => {
       const slug = 'test-integration'
       const team = 'test-team'
@@ -51,12 +53,12 @@ describe('partner:connect:create', () => {
         contactEmail,
       ])
 
-      expect(stdout).to.contain('Created partner integration')
-      expect(stdout).to.contain('Slug')
-      expect(stdout).to.contain(partnerConnectInfo.slug)
-      expect(stdout).to.contain('Partner Integration')
-      expect(stdout).to.contain(partnerConnectInfo.name)
-      expect(stderr).to.equal('')
+      expect(stdout).toContain('Created partner integration')
+      expect(stdout).toContain('Slug')
+      expect(stdout).toContain(partnerConnectInfo.slug)
+      expect(stdout).toContain('Partner Integration')
+      expect(stdout).toContain(partnerConnectInfo.name)
+      expect(stderr).toBe('')
     })
 
     it('creates partner connect integration with JSON output', async () => {
@@ -85,8 +87,8 @@ describe('partner:connect:create', () => {
         '--json',
       ])
 
-      expect(JSON.parse(stdout)).to.deep.equal(partnerConnectInfo)
-      expect(stderr).to.equal('')
+      expect(JSON.parse(stdout)).toStrictEqual(partnerConnectInfo)
+      expect(stderr).toBe('')
     })
 
     it('creates partner connect and shows none for optional fields not provided', async () => {
@@ -108,13 +110,13 @@ describe('partner:connect:create', () => {
         isvName,
       ])
 
-      expect(stdout).to.match(/Description:\s+none/)
-      expect(stdout).to.match(/Documentation URL:\s+none/)
-      expect(stdout).to.match(/Contact Email:\s+none/)
-      expect(stdout).to.match(/Logo URL:\s+none/)
-      expect(stdout).to.match(/Status:\s+none/)
-      expect(stdout).to.match(/Created At:\s+none/)
-      expect(stderr).to.equal('')
+      expect(stdout).toMatch(/Description:\s+none/)
+      expect(stdout).toMatch(/Documentation URL:\s+none/)
+      expect(stdout).toMatch(/Contact Email:\s+none/)
+      expect(stdout).toMatch(/Logo URL:\s+none/)
+      expect(stdout).toMatch(/Status:\s+none/)
+      expect(stdout).toMatch(/Created At:\s+none/)
+      expect(stderr).toBe('')
     })
 
     it('uploads logo file when provided', async () => {
@@ -133,9 +135,9 @@ describe('partner:connect:create', () => {
 
       const {stderr, stdout} = await runCommand(Cmd, [slug, '--team', team, '--isv-name', isvName, '--logo-file', logoFixture])
 
-      expect(stdout).to.contain('Created partner integration')
-      expect(stdout).to.contain('Logo URL')
-      expect(stderr).to.equal('')
+      expect(stdout).toContain('Created partner integration')
+      expect(stdout).toContain('Logo URL')
+      expect(stderr).toBe('')
     })
 
     it('validates logo file exists', async () => {
@@ -145,7 +147,7 @@ describe('partner:connect:create', () => {
       const logoFile = '/tmp/nonexistent-' + Date.now() + '.png'
 
       const {error} = await runCommand(Cmd, [slug, '--team', team, '--isv-name', isvName, '--logo-file', logoFile], undefined, {print: true})
-      expect(error?.message).to.contain("We can't find the logo file")
+      expect(error?.message).toContain("We can't find the logo file")
     })
 
     it('handles API errors with specific error message', async () => {
@@ -178,9 +180,9 @@ describe('partner:connect:create', () => {
         '--contact-email',
         contactEmail,
       ])
-      expect(error?.message).to.contain("We can't create the partner integration")
-      expect(error?.message).to.contain('Validation failed')
-      expect(error?.message).to.contain('slug: ISV with this slug already exists.')
+      expect(error?.message).toContain("We can't create the partner integration")
+      expect(error?.message).toContain('Validation failed')
+      expect(error?.message).toContain('slug: ISV with this slug already exists.')
     })
   })
 })

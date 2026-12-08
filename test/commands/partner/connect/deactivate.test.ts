@@ -1,6 +1,8 @@
 import {runCommand} from '@heroku-cli/test-utils'
-import {expect} from 'chai'
 import nock from 'nock'
+import {
+  afterEach, beforeEach, describe, expect, it,
+} from 'vitest'
 
 import Cmd from '../../../../src/commands/partner/connect/deactivate.js'
 import {deactivateResponse} from '../../../helpers/fixtures.js'
@@ -21,7 +23,7 @@ describe('partner:connect:deactivate', () => {
     nock.cleanAll()
   })
 
-  context('when deactivating partner connect integration', () => {
+  describe('when deactivating partner connect integration', () => {
     it('deactivates partner connect integration with correct accept header', async () => {
       const idOrSlug = 'test-integration'
 
@@ -32,12 +34,12 @@ describe('partner:connect:deactivate', () => {
 
       const {stderr, stdout} = await runCommand(Cmd, [idOrSlug, '--confirm', idOrSlug])
 
-      expect(stdout).to.contain('Deactivated partner integration')
-      expect(stdout).to.contain('Integration')
-      expect(stdout).to.contain(idOrSlug)
-      expect(stdout).to.contain('Status')
-      expect(stdout).to.contain(deactivateResponse.isv_status)
-      expect(stderr).to.equal('')
+      expect(stdout).toContain('Deactivated partner integration')
+      expect(stdout).toContain('Integration')
+      expect(stdout).toContain(idOrSlug)
+      expect(stdout).toContain('Status')
+      expect(stdout).toContain(deactivateResponse.isv_status)
+      expect(stderr).toBe('')
     })
 
     it('shows message when integration is already deactivated', async () => {
@@ -50,9 +52,9 @@ describe('partner:connect:deactivate', () => {
 
       const {stderr, stdout} = await runCommand(Cmd, [idOrSlug, '--confirm', idOrSlug])
 
-      expect(stdout).to.contain(`Partner integration ${idOrSlug} is already deactivated.`)
-      expect(stdout).to.contain(idOrSlug)
-      expect(stderr).to.equal('')
+      expect(stdout).toContain(`Partner integration ${idOrSlug} is already deactivated.`)
+      expect(stdout).toContain(idOrSlug)
+      expect(stderr).toBe('')
     })
 
     it('shows error when integration is not found', async () => {
@@ -63,7 +65,7 @@ describe('partner:connect:deactivate', () => {
         .reply(404, {id: 'record_not_found', message: 'Record not found'})
 
       const {error} = await runCommand(Cmd, [idOrSlug, '--confirm', idOrSlug])
-      expect(error?.message).to.match(/Partner integration .* doesn't exist/)
+      expect(error?.message).toMatch(/Partner integration .* doesn't exist/)
     })
 
     it('shows error when some add-on deletions fail', async () => {
@@ -80,7 +82,7 @@ describe('partner:connect:deactivate', () => {
         })
 
       const {error} = await runCommand(Cmd, [idOrSlug, '--confirm', idOrSlug])
-      expect(error?.message).to.contain('We can\'t deactivate partner integration')
+      expect(error?.message).toContain('We can\'t deactivate partner integration')
     })
   })
 })
