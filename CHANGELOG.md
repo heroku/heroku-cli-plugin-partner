@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.0.7](https://github.com/heroku/heroku-cli-plugin-partner/compare/plugin-partner-v1.0.6...plugin-partner-v1.0.7) (2026-12-10)
+
+
+### Dependencies
+
+* bump cross-spawn from 7.0.6 to 7.1.2 ([#133](https://github.com/heroku/heroku-cli-plugin-partner/issues/133)) ([3843cf2](https://github.com/heroku/heroku-cli-plugin-partner/commit/3843cf2fc7d1627ad137b5d94141d4e71c226945))
+* bump fast-xml-parser from 5.12.0 to 5.12.1 ([#132](https://github.com/heroku/heroku-cli-plugin-partner/issues/132)) ([dd26b17](https://github.com/heroku/heroku-cli-plugin-partner/commit/dd26b1764324d0da5f528c50db582ea38413081d))
+* bump ws from 8.21.1 to 8.23.1 ([#135](https://github.com/heroku/heroku-cli-plugin-partner/issues/135)) ([decabdf](https://github.com/heroku/heroku-cli-plugin-partner/commit/decabdfeda4910a3c71ed109c2e53c08ae3b3561))
+* move tests to vitest and override @oclif/core's minimatch (security) ([#136](https://github.com/heroku/heroku-cli-plugin-partner/issues/136)) ([7359d79](https://github.com/heroku/heroku-cli-plugin-partner/commit/7359d793a71d03ecf88c235f80bdc4cd55642075))
+
 ## [1.0.6](https://github.com/heroku/heroku-cli-plugin-partner/compare/plugin-partner-v1.0.5...plugin-partner-v1.0.6) (2026-11-09)
 
 
