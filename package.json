@@ -16,7 +16,7 @@
   },
   "devDependencies": {
     "@eslint/compat": "^1",
-    "@heroku-cli/test-utils": "^1.0.5",
+    "@heroku-cli/test-utils": "^2.1.1",
     "@types/nock": "^11.1.0",
     "@types/node": "22.14.1",
     "@vitest/coverage-v8": "^5.1.2",
